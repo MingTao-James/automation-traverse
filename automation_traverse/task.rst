@@ -31,3 +31,10 @@ Task execution sets :attr:`Task.status` to one of:
 * ``RUN_FAIL`` – :exc:`AssertionError` during setup/run
 * ``RUN_ERROR`` – any other exception during setup/run
 * ``RUN_CATASTROPHIC`` – exception during teardown
+
+:meth:`Task.execute_teardown` calls :meth:`Task.teardown` when
+:attr:`Task.teardown_stack` has entries. Register each cleanup with
+:meth:`Task.add_teardown` so that call happens. The default
+:meth:`Task.teardown` then runs those callbacks. A parent that presents a
+shared session to children is described in
+:ref:`automation_traverse-shared-session`.

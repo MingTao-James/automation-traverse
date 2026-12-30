@@ -33,6 +33,8 @@ A process that queues tasks and waits until they finish uses
 :meth:`~automation_traverse.manager.TaskManager.run_until_idle`.
 :meth:`~automation_traverse.manager.TaskManager.start_runner` keeps accepting
 work until it is cancelled. See :ref:`automation_traverse-manager`.
+Jobs that share a browser or another expensive setup can subclass one
+session parent. See :ref:`automation_traverse-shared-session`.
 
 Contents
 ========

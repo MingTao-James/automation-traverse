@@ -47,6 +47,9 @@ Guidance for coding agents working in this repository.
    a caller selects by name (`include_on_demand=True`).
 3. Declare `ARGUMENTS`, `CONFIG_DEFAULTS`, `PRESENTED_ATTRS` as needed.
 4. Implement `setup` and/or `run`. Register cleanups with `add_teardown`.
+   `execute_teardown` calls `teardown` when `teardown_stack` has entries.
+   A shared session parent and its children are described in
+   `automation_traverse/shared_session.rst`.
 5. Mark debug collectors with `@gather_debug`. They run after setup or run
    sets a status when `gather_debug` is set (the default) and do not enter
    pdb. `debug=True` drops into the debugger. When both are set, collectors

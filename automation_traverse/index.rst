@@ -28,6 +28,9 @@ The main workflow is:
    and await :meth:`manager.TaskManager.run_until_idle`. A process that stays
    up uses :meth:`manager.TaskManager.start_runner`. A non-blocking source can
    supply those submissions. See :ref:`automation_traverse-manager`.
+   Jobs that share an expensive setup can subclass one session parent and
+   reuse that parent across children. See
+   :ref:`automation_traverse-shared-session`.
 
 Parent classes listed by :class:`task.TaskMeta` become graph parents. Children
 that pass the same parent arguments share one parent node. Each child is a
@@ -48,6 +51,7 @@ classes with both flags false stay hidden unless ``discover_all`` is set.
     task
     runner
     manager
+    shared_session
     asserter
     discover
     context
