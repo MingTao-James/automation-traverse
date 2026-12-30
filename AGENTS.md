@@ -16,6 +16,10 @@ Guidance for coding agents working in this repository.
 - **Node identity**: `RunnerNode.generate_key` sorts argument names. The same
   class and argument values share one parent whatever order the keys were
   written in.
+- **Shared session tasks**: a parent that owns expensive setup, and children
+  that subclass it, are described in
+  [`automation_traverse/shared_session.rst`](automation_traverse/shared_session.rst).
+  Read that page before writing a queued parent/child graph.
 - **Runlevels / teardown**: a node’s runlevel stays up until teardown. When
   switching branches, `teardown_outstanding` tears down unrelated ancestors.
 - **through_setup**: `RunnerGraph.through_setup` runs parents, then the node's
@@ -37,6 +41,7 @@ Guidance for coding agents working in this repository.
 | `automation_traverse/emitters/` | Emitter, SimpleLogEmitter, TerminalEmitter |
 | `automation_traverse/test_*/` | Co-located unittest + pytest suites |
 | `docs/conf.py`, `index.rst`, `*.rst` | Sphinx (build from repo root) |
+| `automation_traverse/shared_session.rst` | Guide: session parent, serial children, `add_teardown`, run-scoped factories, non-blocking source |
 | `docs/release-process.md` | Operator sequence for cutting a release |
 
 ## How to add a task
