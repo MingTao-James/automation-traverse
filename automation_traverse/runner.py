@@ -283,6 +283,10 @@ class RunnerGraph:
     def add_task(self, task: Task, allow_duplicate: bool = False) -> "RunnerNode":
         """
         Add given *task* to the *graph*
+
+        Parent nodes are built as ``parent(parent_args)``. ``parent_args``
+        are the values on *task* whose keys appear in that parent's
+        ``ARGUMENTS``.
         """
         key = RunnerNode.generate_key(task)
         if key in self.all_nodes:

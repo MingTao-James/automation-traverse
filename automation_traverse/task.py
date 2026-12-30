@@ -222,8 +222,22 @@ class Task(metaclass=TaskMeta):
     its own config: a copy of the parent's config from when the child starts,
     with this task's :attr:`CONFIG_DEFAULTS` filled in where the parent has
     no value. :meth:`set_config_filepath` changes only that copy and does not
-    write the file back. Config read through a presented entity is the
+    write the file back.     Config read through a presented entity is the
     parent's config, not the child's.
+
+    A child that subclasses a parent reuses that parent's setup when the
+    child instance carries the same parent argument values. The graph
+    builds each parent as ``Parent(parent_args)`` from the child's args.
+    :meth:`clone` also constructs the class with :attr:`args`, so a task
+    constructor accepts that mapping. Put a live object such as a browser
+    factory on a run-scoped context and read it in parent :meth:`setup`.
+    List the objects children need in :attr:`PRESENTED_ATTRS`. Register
+    cleanup with :meth:`add_teardown` as soon as the resource exists:
+    :meth:`execute_teardown` calls :meth:`teardown` when
+    :attr:`teardown_stack` has entries. Children run serially on the
+    shared parent and leave that resource for the parent to release.
+    Shared session tasks:
+    https://docs.sudovim.net/automation-traverse/latest/automation_traverse/shared_session.html
 
     .. autoattribute:: args
     .. autoattribute:: teardown_stack
@@ -405,6 +419,11 @@ class Task(metaclass=TaskMeta):
         """
         add a teardown to run; to add arguments to the callback, use
         :class:`functools.partial`
+
+        Register cleanup here as soon as the resource exists.
+        :meth:`execute_teardown` calls :meth:`teardown` when
+        :attr:`teardown_stack` has entries. The default :meth:`teardown`
+        then runs those callbacks.
         """
         self.teardown_stack.append(fcn)
         return fcn
@@ -660,7 +679,10 @@ class Task(metaclass=TaskMeta):
 
     def execute_teardown(self, debug: bool = False) -> None:
         """
-        execute the tests's teardown only
+        execute the task's teardown only
+
+        This calls :meth:`teardown` when :attr:`teardown_stack` has
+        entries. Register each cleanup with :meth:`add_teardown`.
         """
         start_time = datetime.datetime.now()
         try:
@@ -713,7 +735,10 @@ class Task(metaclass=TaskMeta):
         """
         clone this instance
 
-        The clone has its own :attr:`responses` list.
+        The clone is ``self.__class__(self.args)`` and has its own
+        :attr:`responses` list. A subclass constructor therefore accepts
+        the traverse argument mapping. The graph builds parent nodes the
+        same way, as ``Parent(parent_args)``.
         :meth:`~automation_traverse.runner.RunnerNode.reset` records the
         instance it replaced, including when a subclass replaces this
         method and does not.

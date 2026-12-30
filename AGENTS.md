@@ -19,7 +19,9 @@ Guidance for coding agents working in this repository.
 - **Shared session tasks**: a parent that owns expensive setup, and children
   that subclass it, are described in
   [`automation_traverse/shared_session.rst`](automation_traverse/shared_session.rst).
-  Read that page before writing a queued parent/child graph.
+  Read that page before writing a queued parent/child graph. Installed
+  consumers see the same caller rules on the `Task`, `Task.add_teardown`,
+  and `TaskManager` docstrings, and on the package docstring.
 - **Runlevels / teardown**: a node’s runlevel stays up until teardown. When
   switching branches, `teardown_outstanding` tears down unrelated ancestors.
 - **through_setup**: `RunnerGraph.through_setup` runs parents, then the node's

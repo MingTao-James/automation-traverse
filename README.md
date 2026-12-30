@@ -84,7 +84,9 @@ manager page has a worked example: a catalog index task submits one store
 task per page, and `run_until_idle` returns after those tasks have finished.
 Jobs that share a browser or another expensive setup can subclass one
 session parent. Children that pass the same parent arguments reuse that
-setup. The Sphinx page `Shared session tasks` walks through that shape,
+setup. The same rules are on the installed docstrings of `Task`,
+`Task.add_teardown`, and `TaskManager`. The long form is
+<https://docs.sudovim.net/automation-traverse/latest/automation_traverse/shared_session.html>,
 including `add_teardown` and a non-blocking source during `run_until_idle`.
 
 ## Development
