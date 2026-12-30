@@ -113,6 +113,12 @@ class TaskManager(RunnerGraph):
     ``idle_poll`` is how many seconds :meth:`start_runner` waits between
     those calls while the graph is empty. It must be greater than zero.
 
+    Children that pass the same parent arguments share one parent node.
+    Queue the child. The graph constructs the parent from the child's
+    argument values. :meth:`queue_task` admits each submission even when
+    the class and arguments match an earlier child. Shared session tasks:
+    https://docs.sudovim.net/automation-traverse/latest/automation_traverse/shared_session.html
+
     .. autoattribute:: on_done
     .. autoattribute:: source
     .. autoattribute:: idle_poll
@@ -229,6 +235,9 @@ class TaskManager(RunnerGraph):
         a task that is already running, to add work to the current run.
         Safe to call from the event loop while the graph runs on a worker.
         :attr:`source` queues each pair it returns through this method.
+        The same class and arguments can be queued more than once. Each
+        submission runs. Children that share parent argument values still
+        share one parent node.
         """
         task_uuid = uuid.uuid4()
         tracker = TaskTracker(task_uuid, task, meta)
